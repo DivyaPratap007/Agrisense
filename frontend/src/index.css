@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f6f8f4;
+  color: #17231d;
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark body {
+  background: #101813;
+  color: #edf5ee;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+@layer components {
+  .panel {
+    @apply border border-black/10 bg-white/90 shadow-soft dark:border-white/10 dark:bg-white/[0.06];
+  }
+
+  .field {
+    @apply h-11 w-full rounded-md border border-black/10 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-forest focus:ring-2 focus:ring-forest/20 dark:border-white/10 dark:bg-white/10 dark:text-white;
+  }
+
+  .label {
+    @apply text-sm font-semibold text-slate-700 dark:text-slate-200;
+  }
+
+  .btn-primary {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-md bg-forest px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#123524] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-md border border-black/10 bg-white px-4 text-sm font-bold text-forest transition hover:bg-forest/5 dark:border-white/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/15;
+  }
+}
