@@ -25,7 +25,7 @@ export default function Landing() {
               <Sprout className="h-4 w-4 text-amber-300" />
               Agricultural demand intelligence
             </div>
-            <h1 className="max-w-3xl text-5xl font-extrabold leading-tight md:text-7xl">AgriSense</h1>
+            <h1 className="max-w-3xl text-5xl font-extrabold leading-tight md:text-7xl">Farm2Market</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/85">
               Predict crop demand as Low, Medium, or High using machine learning signals built for farmers,
               market stakeholders, and policy teams.

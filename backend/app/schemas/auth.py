@@ -7,7 +7,7 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
     name: str = Field(min_length=2, max_length=120)
-    role: str = Field(default="user", pattern="^(user|admin)$")
+    role: str = Field(default="customer", pattern="^(user|farmer|customer|admin)$")
 
 
 class UserLogin(BaseModel):
@@ -28,4 +28,3 @@ class UserRead(BaseModel):
 class AuthResponse(BaseModel):
     user: UserRead
     message: str
-

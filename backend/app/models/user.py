@@ -21,4 +21,9 @@ class User(Base):
     )
 
     predictions = relationship("Prediction", back_populates="user", cascade="all, delete-orphan")
-
+    products = relationship("Product", back_populates="farmer", cascade="all, delete-orphan")
+    orders = relationship("Order", back_populates="customer", cascade="all, delete-orphan")
+    reviews_written = relationship("Review", foreign_keys="Review.reviewer_id", back_populates="reviewer")
+    reviews_received = relationship("Review", foreign_keys="Review.farmer_id", back_populates="farmer")
+    messages = relationship("Message", back_populates="sender", cascade="all, delete-orphan")
+    saved_markets = relationship("SavedMarket", back_populates="farmer", cascade="all, delete-orphan")

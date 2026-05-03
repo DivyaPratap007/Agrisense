@@ -3,8 +3,8 @@ import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import LoadingSkeleton from './LoadingSkeleton';
 import { useAuth } from '../context/AuthContext';
 
-export default function ProtectedRoute() {
-  const { loading, isAuthenticated } = useAuth();
+export default function ProtectedRoute({ role }) {
+  const { loading, isAuthenticated, user } = useAuth();
   const location = useLocation();
 
   if (loading) {
@@ -17,6 +17,10 @@ export default function ProtectedRoute() {
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace state={{ from: location }} />;
+  }
+
+  if (role && user?.role !== role) {
+    return <Navigate to="/marketplace" replace />;
   }
 
   return <Outlet />;

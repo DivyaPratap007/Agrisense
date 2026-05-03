@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 60 * 24
     cookie_name: str = "agrisense_access_token"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    anthropic_api_key: str = Field(default="your_key_here", alias="ANTHROPIC_API_KEY")
     backend_dir: Path = Path(__file__).resolve().parents[2]
 
     model_config = SettingsConfigDict(
@@ -50,4 +51,3 @@ def get_settings() -> Settings:
 
 
 settings = get_settings()
-

@@ -1,20 +1,30 @@
 import React from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { BarChart3, Database, History, Leaf, LogOut, Menu, Moon, Sun, Wand2, X } from 'lucide-react';
+import { BarChart3, CloudSun, Database, HeartPulse, History, Leaf, LogOut, MapPinned, Menu, Moon, ShoppingCart, Store, Sun, Tractor, Wand2, X } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
+import WeatherAlertBanner from './WeatherAlertBanner';
 
 const links = [
+  { to: '/marketplace', label: 'Marketplace', icon: Store, public: true },
+  { to: '/health', label: 'Crop Health', icon: HeartPulse },
+  { to: '/markets', label: 'Market Finder', icon: MapPinned },
+  { to: '/weather', label: 'Weather', icon: CloudSun },
   { to: '/predict', label: 'Predict', icon: Wand2 },
   { to: '/dashboard', label: 'Dashboard', icon: BarChart3 },
   { to: '/history', label: 'History', icon: History },
   { to: '/dataset', label: 'Dataset', icon: Database },
 ];
 
-function NavItems({ onClick }) {
-  return links.map(({ to, label, icon: Icon }) => (
+function NavItems({ user, onClick }) {
+  const visibleLinks = links.filter((link) => link.public || user);
+  if (user?.role === 'farmer') {
+    visibleLinks.push({ to: '/farmer/dashboard', label: 'Farmer', icon: Tractor });
+  }
+  return visibleLinks.map(({ to, label, icon: Icon }) => (
     <NavLink
       key={to}
       to={to}
@@ -33,6 +43,7 @@ function NavItems({ onClick }) {
 
 export default function Layout() {
   const { user, logout } = useAuth();
+  const { count } = useCart();
   const { darkMode, setDarkMode } = useTheme();
   const { pushToast } = useToast();
   const navigate = useNavigate();
@@ -52,14 +63,18 @@ export default function Layout() {
             <span className="grid h-9 w-9 place-items-center rounded-md bg-forest text-white">
               <Leaf className="h-5 w-5" />
             </span>
-            AgriSense
+            Farm2Market
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
-            {user && <NavItems />}
+            <NavItems user={user} />
           </nav>
 
           <div className="hidden items-center gap-2 md:flex">
+            <Link className="btn-secondary relative h-10 px-3" to="/marketplace/cart" aria-label="Cart">
+              <ShoppingCart className="h-4 w-4" />
+              {count ? <span className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-amber px-1 text-xs text-white">{count}</span> : null}
+            </Link>
             <button
               className="btn-secondary h-10 px-3"
               aria-label="Toggle dark mode"
@@ -98,8 +113,12 @@ export default function Layout() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="flex flex-col gap-2">{user && <NavItems onClick={() => setOpen(false)} />}</div>
+            <div className="flex flex-col gap-2"><NavItems user={user} onClick={() => setOpen(false)} /></div>
             <div className="mt-4 flex gap-2">
+              <Link className="btn-secondary flex-1" to="/marketplace/cart" onClick={() => setOpen(false)}>
+                <ShoppingCart className="h-4 w-4" />
+                Cart {count ? `(${count})` : ''}
+              </Link>
               <button className="btn-secondary flex-1" onClick={() => setDarkMode((value) => !value)}>
                 {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </button>
@@ -117,6 +136,7 @@ export default function Layout() {
           </div>
         )}
       </header>
+      <WeatherAlertBanner />
       <Outlet />
     </div>
   );

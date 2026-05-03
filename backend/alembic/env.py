@@ -5,7 +5,7 @@ from sqlalchemy import engine_from_config, pool
 
 from app.core.config import settings
 from app.core.database import Base
-from app.models import ModelMetric, Prediction, User
+from app.models import ChatMessage, ChatSession, CropScan, FarmerLocation, Market, MarketPrice, Message, ModelMetric, Order, OrderItem, Prediction, Product, Review, SavedMarket, User, WeatherAlert
 
 
 config = context.config
@@ -47,4 +47,3 @@ if context.is_offline_mode():
     run_migrations_offline()
 else:
     run_migrations_online()
-

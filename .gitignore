@@ -20,6 +20,9 @@ frontend/.env
 *.sqlite
 *.sqlite3
 
+# Runtime logs
+*.log
+
 # Generated ML artifacts
 backend/artifacts/data/
 backend/artifacts/models/

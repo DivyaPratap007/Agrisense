@@ -20,6 +20,7 @@ import { analyticsApi } from '../api/endpoints';
 import ChartPanel from '../components/ChartPanel';
 import LoadingSkeleton from '../components/LoadingSkeleton';
 import MetricCard from '../components/MetricCard';
+import WeatherWidget from '../components/WeatherWidget';
 import { useToast } from '../context/ToastContext';
 
 const demandColors = { Low: '#dc2626', Medium: '#d97706', High: '#16a34a' };
@@ -72,6 +73,8 @@ export default function Dashboard() {
         <h1 className="text-3xl font-extrabold">Analytics Dashboard</h1>
         <p className="mt-2 text-slate-600 dark:text-slate-300">Model performance and demand distribution intelligence.</p>
       </div>
+
+      <WeatherWidget />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <MetricCard label="Best Model" value={topModel?.model_name || '-'} helper="Highest paper accuracy" icon={Target} />
